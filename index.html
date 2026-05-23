@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص الشخيبي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .do-bg { background-color: #ecfdf5; border-left: 4px solid #10b981; }
+        .dont-bg { background-color: #fef2f2; border-left: 4px solid #ef4444; }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="bg-indigo-900 text-white py-16 px-4 text-center">
+        <h1 class="serif-title text-4xl md:text-6xl mb-4">The Etiquette Guide</h1>
+        <p class="text-indigo-200 text-lg max-w-2xl mx-auto">Master the art of professional and social behavior through our comprehensive guide of Dos and Don'ts.</p>
+    </header>
+
+    <!-- Navigation / Search -->
+    <nav class="sticky-nav border-b border-gray-200 px-4 py-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap justify-center gap-2" id="category-filters">
+                <button onclick="filterContent('all')" class="category-btn px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-medium">All Topics</button>
+                <button onclick="filterContent('business')" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 text-sm font-medium hover:bg-gray-50">Business</button>
+                <button onclick="filterContent('dining')" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 text-sm font-medium hover:bg-gray-50">Dining</button>
+                <button onclick="filterContent('digital')" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 text-sm font-medium hover:bg-gray-50">Digital/Mobile</button>
+                <button onclick="filterContent('social')" class="category-btn px-4 py-2 rounded-full bg-white text-gray-600 border border-gray-200 text-sm font-medium hover:bg-gray-50">Social</button>
+            </div>
+            <div class="relative w-full md:w-64">
+                <input type="text" id="search-input" placeholder="Search etiquette..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto py-12 px-4">
+        <div id="content-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Content will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Modal for Detailed View -->
+    <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white">
+                <h2 id="modal-title" class="serif-title text-2xl text-indigo-900">Category Details</h2>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 space-y-6">
+                <!-- Lists injected here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 px-4 text-center mt-12">
+        <p class="mb-4">Cultivate Respect • Maintain Decorum • Foster Trust</p>
+        <div class="text-xs uppercase tracking-widest">The Etiquette Guide © 2024</div>
+    </footer>
+
+    <script>
+        const etiquetteData = [
+            {
+                id: 'business',
+                category: 'business',
+                title: 'Business & Workplace',
+                icon: 'fa-briefcase',
+                summary: 'refers to set of rules an individual must follow while he is at work. One must respect his organization and maintain the decorum of the place.',
+                dos: [
+                    'Put your phone in the silent or vibrating mode at the workplace',
+                    'Stay away from nasty politics at the workplace. Avoid playing blame games.',
+                    'Keep your workstation clean and tidy. Throw unwanted paper in dustbin and keep files in their respective drawers. Put a label on top of each file to avoid unnecessary searching',
+                    'Take care of your tone at the workplace',
+                    'Arrive to work and meetings on time. Complete work assignments on time.  Discipline must be maintained at the workplace.',
+                    'Respect your coworkers and help them whenever required.',
+                    'Make sure you turn off the monitor while you go out for lunch or tea breaks. Switch off the fans, lights, printer, fax machine, scanner before you leave for the day.',
+                    'Park your car at the space allocated to you'
+                ],
+                donts: [
+                    'Never adopt a casual attitude at work',
+                    'Don’t peep into other’s offices and cabins.',
+                    'Don’t sneeze or cough in public without covering your mouth. Use a tissue for the same.',
+                    'Popping chewing gums in front of coworkers is simply not expected out of a professional. ',
+                    'Never criticize or make fun of any of your colleagues',
+                    'Never attend meetings or seminars without a notepad and pen',
+                    'Don’t pass lewd comments to any of your coworkers. ',
+                    'Don’t bring your personal work to office. Avoid taking kids to office unless and until there is an emergency.',
+                    'Do not leave the restroom with taps on.',
+                    "Don’t park your vehicle at the entrance as it might obstruct someone’s way",
+                    'Never shout on anyone or use foul words. Stay calm and think rationally.'
+                ]
+                
+            },
+            {
+                id: 'interview',
+                category: 'business',
+                title: 'Interview Etiquette',
+                icon: 'fa-user-tie',
+                summary: 'Interview etiquette refers to codes of conduct an individual must follow during interviews. .',
+                dos: [
+                    "make sure you have your resume in front of you",
+                    "Move to a quiet place and keep a pen and paper handy to jot down address or other necessary details.",
+                    "be present at the interview venue before time",
+                    "book a cab or ask your friend or family member to drop you right outside the venue",
+                    "Take good care of your appearance",
+                    "Avoid going by public transport that day",
+                    "Wear something which looks good on you",
+                    "Make sure your shoes are polished and do not make noise",
+                    "Enter the interviewer’s cabin with confidence",
+                    "Greet him with a warm smile",
+                    "A firm handshake says that an individual is confident",
+                    "Make an eye contact with the interviewer. Avoid looking here and there",
+                    "Be honest with the interviewer",
+                    "Take care of your tone. Be polite but firmm",
+                    "One must sit straight for the desired impact",
+                    "At the end of the interview, do not forget to thank the interviewer"
+            
+                ],
+                donts: [
+                    "Do not offer to shake hands if the interviewer is a female",
+                    " Do not sit unless you have been told to do",
+                    "Do not fold your resume; instead keep it in a proper folder. Carry all other relevant documents which you might need during interview.",
+                    "Slangs must not be used in interviews. "
+                ]
+            },
+            {
+                id: 'dining',
+                category: 'dining',
+                title: 'Dining & Table Manners',
+                icon: 'fa-utensils',
+                summary: 'Formal and informal eating guidelines.',
+                dos: [
+                    "At informal meals, you have to place the napkin in your lap immediately upon seating. During formal occasions, before unfolding the napkin, you have to wait for the hostess to remove her napkin from the table and unfold it in her lap.",
+                    'If you want to leave the table temporarily, you can put the napkin on your chair. ',
+                    'At a small table of only two to four people, you should wait until everyone else has been served before starting to eat.',
+                    'At a formal or business meal, you should either wait until everyone is served to start or begin when the host asks you to. ',
+                    'It is better to turn off your cell phone before sitting down. ',
+                    'It is better not to blow on your food. If it is hot, wait a few minutes for it to cool off. ',
+                    'Some foods are meant to be eaten with your fingers. Follow the lead of the host or hostess. ',
+                    'You have to compliment the hostess if you like the food, but don‟t voice your opinion if you don‟t',
+                    'You have to use your utensils for eating, not gesturing.',
+                    'While eating, you have to keep your elbows off the table',
+                    'You have to rest the hand that you are not using in your lap',
+                    'When you finish eating, you should leave your utensils on your plate or in your bowl.',
+                    'After you finish eating, napkin should be partially folded and placed to the left of the plate',
+                    'You have to wait until the host or hostess signals that the meal is over, and then you may stand. ',
+                    'You should send the host or hostess a thank you note or card in the mail, and don‟t wait more than a day or two after the event.'
+
+                ],
+                donts: [
+                    'You should not talk when you have food in your mouth.  ',
+                    'Don‟t cut all your food before you begin eating. Cut one or two bites at a time',
+                    'You should not use a toothpick or dental floss at the table'
+                ]
+            },
+            {
+                id: ' Office Lunch Etiquette',
+                category: 'digital',
+                title: ' Office Lunch Etiquette',
+                icon: 'fa-solid fa-mug-hot',
+                summary: 'There are certain rules one must follow while taking lunch at the workplace',
+                dos: [
+                    'Take lunch only during the assigned hours',
+                    'Be on time for lunch',
+                    'Choose the right table for lunch. Sit where you feel comfortable',
+                    'Always keep a sanitizer handy. Wash your hands before eating to avoid transmission of germs.',
+                    'Vegetables are a better option for lunch at workplace',
+                    'Make sure your lunch is properly packed. Bring your lunch in airtight containers and aluminum foil.',
+                    'It is good manners to share your food amongst your fellow workers',
+                    'Employees should not carry rotten fruits to work.',
+                    'Do not make noise while eating. It irritates the individual sitting next to you. Make sure you chew properly.',
+                    'Eat slowly to avoid burping in public',
+                    'Once you are done, keep the utensils at the proper place.',
+                ],
+                donts: [
+                    'Do not keep others waiting',
+                    'Individuals should avoid having their lunch at their workstations',
+                    'Never discuss work at the lunch table',
+                    'Do not start eating unless everyone else on the table has received food',
+                    'Avoid bringing smelly food to work',
+                    ' Employees should not bring fish, chicken or eggs to work',
+                    'Never eat with hands in public. It is important to eat without making a mess at the workplace. Use forks and spoons',
+                    'Talking or laughing with one‟s mouth full is considered unprofessional. ',
+                    'Do not pick anyone else‟s food with your hand',
+                    'Don‟t stare at someone else‟s plate.',
+                    'Do not leave anything on your plate',
+                    'Do not get up from the table until everyone has finished eating.',
+                    'Never put fingers in your mouth while eating around other people.',
+                    'Avoid attending phone calls during lunch hours unless it is an emergency.',
+                    'Never pick your nose while eating. It is simply disgusting.'
+                ]
+            },
+             {
+                id: 'Office Toilet',
+                category: 'digital',
+                title: ' Office Toilet',
+                icon: 'fa-solid fa-restroom',
+                summary: 'refers to set of rules an individual needs to follow while using the office restroom',
+                dos: [
+                    'Lock the door carefully when you are inside',
+                    'Wait for the other person to come out',
+                    'Make sure you do not wet the toilet seat',
+                    'Make it a point to wash your hand with an antiseptic soap or sanitizer every time you use the restroom. Use a tissue paper to wipe off hands.',
+                    'Make sure you turn on the exhaust fan once you are inside the toilet',
+                    'Ask the attendant to clean the toilet whenever it is dirty.'
+                ],
+                donts: [
+                    'Never leave the restroom dirty',
+                    'don‟t peep under the doors or knock endlessly',
+                    'Do not throw water on the floor as someone might slip and get hurt',
+                    'Never forget to use flush once you are done',
+                    'Do not hesitate to call the toilet attendant if the flush is not working.',
+                    'Do not spit on walls',
+                    'Don‟t take much time inside the restroom',
+                    'Do not leave the restroom with taps on',
+                    'One should not smoke inside the office toilet.',
+                    'Do not forget to switch off the lights and exhaust fan when you leave'
+                ]
+            },
+            {
+                id: 'mobile',
+                category: 'digital',
+                title: 'Mobile & Phone (Mobiquette)',
+                icon: 'fa-solid fa-mobile-screen-button',
+                summary: 'Mobiquette refers to certain guidelines that individuals need to adhere to while using the hand phone at the workplace. ',
+                dos: [
+                    'Always keep your cell phone in the silent or vibration mode at the work place. Loud ring tone disturbs employees who are around.',
+                    'Remember office phone is only for official purposes',
+                    'Start your conversation with a warm “Hello”.',
+                    'Identify yourself immediately to the other person.',
+                    'Make sure your mobile calls do not hamper your productivity',
+                    'When leaving a message for someone you have called, speak slowly and clearly. Leave your name, contact number and a brief message.',
+                    'When you call someone, ask if they have a moment to talk with you rather than assuming that they have enough time to talk to you.',
+                    'All incoming calls should be answered in a timely manner. ',
+                    'If you get the wrong number, apologize to the person who answers the phone, do not just hang up.',
+                ],
+                donts: [
+                    'Don‟t activate film songs or jokes as caller tunes for mobiles meant for official use. It leaves a bad impression on clients or external parties who might call you',
+                    'Never shout on the phone. Always be soft and polite',
+                    'Never chew anything while speaking over the phone. It is important to concentrate while attending an important official call',
+                    'Don‟t go for long personal calls at workplace.',
+                    'pick calls when someone is sitting with you unless it is an emergency',
+                    'Don‟t eat or drink while you are on the phone',
+                ]
+            },
+             {
+                id: 'Meeting Etiquette',
+                category: 'social',
+                title: 'Meeting Etiquette',
+                icon: 'fa-solid fa-users',
+                summary: 'refers to codes of behavior an individual ought to follow while attending meetings and discussions at the workplace..',
+                dos: [
+                   'Try to find out what the meeting is all about. Understand the importance of the meeting. Prepare notes in advance.',
+                   'Always keep your mobile phone on the silent or vibrator mode. ',
+                   'Superiors must create an agenda before every meeting',
+                   'Make a list of issues to be discussed at the time of meeting. Make sure you do not deviate from the key points. Keep the meetings short. ',
+                   'Be a good listener. Listen to what others have to say. Wait for your turn to speak',
+                   'The one chairing the meeting must speak loud and clear. It is essential to take care of the pitch and tone',
+                   'Use Whiteboards, projectors, graphs, pointers, slides for better clarity. '
+                ],
+                donts: [
+                  'Never attend meetings without a notepad and pen',
+                  'Do not answer phone calls during meetings unless it is an emergency.',
+                  'Never be late for meetings.',
+                  'Chewing gum during meetings must be avoided.',
+                  'Do not run here and there',
+                  'Avoid taking your cups of coffee or tea to meeting rooms unless advised by superiors',
+                  'Fiddling with pen or notepad is one of the major distractions in meetings',
+                  'Do not yawn even if you find the meeting boring. ',
+                  'Do not convert the meeting room into a battle ground. Speak politely and do respect your colleagues. ',
+                  'Never attend meetings in casuals. Follow a professional dress code'
+                ]
+            },
+            {
+                id: 'Network ',
+                category: 'digital',
+                title: 'Networking Etiquette',
+                icon: 'fa-solid fa-network-wired',
+                summary: 'Netiquette also called Internet Etiquette refers to a set of rules an individual needs to follow while communicating through mails, writing blogs, sharing iews on online portals or any other online forum.',
+                dos: [
+                    'Make sure emails are self-explanatory. The other person should understand your views and ideas.',
+                    'Start your mail with formal greetings.',
+                    'Format your emails correctly. Justify your text. Break the complete message into short paragraphs with equal spaces in between.  ',
+                    'All official emails must have signatures at the bottom. Your signature should include your name, your company‟s name, your designation and contact details. Make sure your signatures do not have incorrect information.',
+                    'Take care of your font style and size. Official emails should ideally be written in Arial style with a font size of twelve',
+                    'Make sure you reply to all your mails',
+                    'Take care of spelling errors, punctuation marks and grammar.',
+                    'It is important to respect other‟s privacy. Don‟t check anyone‟s mails in his absence',
+                    'Use words like “regards”, “thanks”, “yours sincerely” to close your mails.',
+                ],
+                donts: [
+                    'Don‟t use capital letters in emails unless it is the first alphabet of a word. Emails written in all capitals are considered rude and loud.',
+                    'Avoid using short forms or abbreviations in official mails',
+                    'Avoid attaching heavy files to your mail.',
+                ]
+            },
+             {
+                id: 'social',
+                category: 'social',
+                title: 'Employer Etiquette',
+                icon: 'fa-solid fa-user-tie',
+                summary: 'refers to codes of conduct necessary for an employer to follow in order to set an example for employees. Employers must behave in an appropriate way for the employees to respect them ..',
+                dos: [
+                    "Respect your employees. Never misbehave with them.",
+                    "Personal relationships must not be mixed with professional commitments.",
+                    "Help your employees whenever required",
+                    "Motivate your employees. Appreciate those who perform exceptionally well",
+                    "Reward your employees with incentives and certificates. Get their names displayed on notice boards. Appreciate them whenever they perform well",
+                    "It is essential to be transparent with the employees. Never hide anything from them. ",
+                    "Be realistic. Give them proper feedback and show them the real picture. ",
+                    "Salaries must be credited to their salary account on time",
+                    "Promote necessary training programs to upgrade the existing skills of the employees. ",
+                    "Make yourself available to your employees",
+                    "An employer‟s role is not only to sit in closed cabins but to interact with his employees and find out what they are up to",
+                    "Monitor their performances but do not interfere in their work",
+                    "Be friendly with your employees"
+                ],
+                donts: [
+                    "Avoid being partial towards anyone",
+                    "Do not give special treatment to an employee just because he is your family friend",
+                    "Do not ask for special favours from any of your employees",
+                    "Do not ask any of your staff members to book your movie tickets or drop your son to school",
+                    "Never encourage nasty politics at the workplace",
+                ]
+            },
+            {
+                id: 'Visiting Etiquette',
+                category: 'Visiting Etiquette',
+                title: 'Visiting Etiquette',
+                icon: 'fa-house',
+                dos: [
+                  'One should visit people at an appointed and convenient time. ',
+                  'Take your shoes off when you enter ',
+                  'Always offer to help: You can offer to set the table, cook, wash the dishes, fix something around the house, never make the hosts do all the cooking and the cleaning. ',
+                  'Appreciate and accept food that is offered to you',
+                  'One should show gratitude for hospitality offered',
+                ],
+                donts: [
+                    'Don‟t snoop!!!! That means not opening any closed doors',
+                    'Never arrive empty-handed :bringing a gift for your host is proper guest etiquette, but you don‟t have to spend a ton of money',
+                    'Don‟t bring an uninvited guest. ',
+                    'One should not stay for a long time in a person‟s house. ',
+                    'It is not proper to talk about something that might embarrass the host. ',
+                    'One should avoid looking around so much. ',
+                    'It‟s not wise to find fault with or speak negatively of any food or drink',
+                    'Never leave without saying thank you.'
+                ] 
+                },
+            {
+                id: 'Conversation',
+                category: 'Conversation',
+                title: 'Sunglass etiquette',
+                icon: 'fa-solid fa-glasses',
+                summary: "Sunglasses should be removed when you are conducting business or in formal settings to maintain proper eye contact and show respect.",
+                dos: [
+                   "Remove them when you are conducting business. Eye contact is an important component to doing business. ",
+                   "Take off your sunglasses indoors.",
+                   "Take them off when being introduced to people outdoors",
+                   "Take sunglasses off during a conversation "
+                ],
+                donts: [
+                    "Don‟t use sunglasses as a hair accessory. ",
+                    "Don‟t wear them at night",
+                    "Don‟t use sunglasses as a mirror. It is beyond impolite to use someone else‟s sunglasses as a mirror to check your appearance, fix your hair or check your teeth"
+                ]
+            },
+            {
+                id: 'Conversation',
+                category: 'Conversation',
+                title: 'Conversation Etiquette',
+                icon: 'fa-solid fa-comment',
+                summary: 'Here are some tips to making conversations using good manners:',
+                dos: [
+                    'Make “please” and “thank you” part of your daily conversation.',
+                    'Keep your tone of voice pleasant.',
+                    'Break the ice by asking questions such as, “Where are you from?” or “What are your hobbies?” ',
+                    'Think before you speak',
+                    'Take care with “friendly put-downs” that actually tend to hurt and are not really funny like you intend, i.e. “shut up” or “so what.',
+                    'Keep a comfortable distance between yourself and the person you are speaking with',
+                    'Be a good listener by nodding your head and making eye contact',
+                    'say, “I see” or “Really?” to indicate that you not only heard but understood what was said',
+                ],
+                donts: [
+                    'Don‟t talk to only one person when conversing in a group ',
+                    'Avoid telling long stories or sharing too many details. ',
+                    'Do not interrupt while someone else is talking.'
+                ]
+            },
+            {
+                id: 'classroom',
+                category: 'social',
+                title: 'Classroom',
+                icon: 'fa-school',
+                summary: 'Behavior for educational environments.',
+                dos: [
+                 'Take notes while your professor is lecturing. ',
+                 'Arrive to class on time.',
+                 'If possible, arrive a few minutes early to find a good seat. ',
+                 'Read the material before class.',
+                 'Ask questions when something does not make sense.',
+                 'If you are expecting a call during class time, inform your professor. ',
+                 'If you are going to miss a class, tell your professor ahead of time.'
+                ],
+                donts: [
+                   'Don‟t talk while your professor is lecturing .',
+                   'Don‟t sleep in class. ',
+                   'Don‟t use your phone. ',
+                   'Turn your phone off in class, or at the very least turn the ringer completely off and put your phone away',
+                   'Don‟t leave class early unless you have asked for permission first',
+                   'Don‟t be afraid to ask your professor about any questions you may have'
+                ]
+            },
+            {
+                id: 'classroom',
+                category: 'social',
+                title: 'Library',
+                icon: 'fa-solid fa-book',
+                summary: 'Behavior for educational environments.',
+                dos: [
+                "Silence must always be observed.",
+                "Cellphones should be turned in silent mode upon entering the library premises",
+                "Library materials should be checked out properly and handled with care.  ",
+                "respect the library staff and obey their instructions. ",
+                "limit the books you borrow at a time. "
+                ],
+                donts: [
+                   "Smoking is not permitted within library premises",
+                   "Food, drink or chewing gum is not allowed in the library ",
+                   "Pages of the books or periodicals should not be marked or torn out.",
+                   "respect the library staff and obey their instructions. "
+                ]
+            }
+        ];
+
+        function renderGrid(data) {
+            const grid = document.getElementById('content-grid');
+            grid.innerHTML = '';
+            
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-6 card-shadow cursor-pointer border border-gray-100';
+                card.onclick = () => openModal(item.id);
+                card.innerHTML = `
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas ${item.icon} text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">${item.title}</h3>
+                    <p class="text-gray-500 text-sm mb-4">${item.summary}</p>
+                    <div class="flex justify-between items-center text-indigo-600 font-semibold text-sm">
+                        View Checklist <i class="fas fa-arrow-right"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterContent(category) {
+            // Update buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            event.target.classList.remove('bg-white', 'text-gray-600');
+
+            if (category === 'all') {
+                renderGrid(etiquetteData);
+            } else {
+                const filtered = etiquetteData.filter(item => item.category === category);
+                renderGrid(filtered);
+            }
+        }
+
+        function openModal(id) {
+            const item = etiquetteData.find(i => i.id === id);
+            document.getElementById('modal-title').innerText = item.title;
+            
+            let bodyHtml = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="do-bg p-5 rounded-xl">
+                        <h4 class="text-emerald-800 font-bold mb-3 flex items-center">
+                            <i class="fas fa-check-circle mr-2"></i> The Dos
+                        </h4>
+                        <ul class="space-y-3">
+                            ${item.dos.map(doItem => `<li class="text-sm text-emerald-900 flex items-start"><span class="mr-2">•</span>${doItem}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="dont-bg p-5 rounded-xl">
+                        <h4 class="text-red-800 font-bold mb-3 flex items-center">
+                            <i class="fas fa-times-circle mr-2"></i> The Don'ts
+                        </h4>
+                        <ul class="space-y-3">
+                            ${item.donts.map(dontItem => `<li class="text-sm text-red-900 flex items-start"><span class="mr-2">•</span>${dontItem}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Search logic
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = etiquetteData.filter(item => 
+                item.title.toLowerCase().includes(term) || 
+                item.summary.toLowerCase().includes(term) ||
+                item.dos.some(d => d.toLowerCase().includes(term)) ||
+                item.donts.some(d => d.toLowerCase().includes(term))
+            );
+            renderGrid(filtered);
+        });
+
+        // Initial Load
+        window.onload = () => {
+            renderGrid(etiquetteData);
+        };
+
+        // Close modal on outside click
+        window.onclick = (event) => {
+            const modal = document.getElementById('detail-modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
